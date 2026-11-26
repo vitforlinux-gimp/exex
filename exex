@@ -1,15 +1,18 @@
+#!/usr/bin/env bash
+
 exex() {
-  local f="$1"
-  if [[ -z "$f" ]]; then
-    echo "Uso: exex <file>"
+  if (($# != 1)); then
+    echo "Uso: exex <file>" >&2
     return 2
   fi
+
+  local f="$1"
+
   if [[ ! -f "$f" ]]; then
-    echo "'$f' is not a valid file"
+    echo "'$f' non è un file valido" >&2
     return 1
   fi
 
-  # base name: nome senza estensione (gestisce anche doppi suffissi tar.gz, ecc.)
   local base
   base="$(basename -- "$f")"
 
@@ -25,8 +28,7 @@ exex() {
       ;;
   esac
 
-  # cartella di destinazione: cambia "." con una directory fissa se vuoi
-  local outdir=""
+  local outdir
 
   if [[ -d "./$base" ]]; then
     local i=1
@@ -38,9 +40,8 @@ exex() {
     outdir="./$base"
   fi
 
-  mkdir -p -- "$outdir"
+  mkdir -p -- "$outdir" || return 1
 
-  # estrazione sempre dentro la cartella
   case "$f" in
     *.tar.bz2) tar -xjf "$f" -C "$outdir" ;;
     *.tar.bz)  tar -xjf "$f" -C "$outdir" ;;
@@ -48,13 +49,18 @@ exex() {
     *.tar.gz)  tar -xzf "$f" -C "$outdir" ;;
     *.tbz2)    tar -xjf "$f" -C "$outdir" ;;
     *.tgz)     tar -xzf "$f" -C "$outdir" ;;
-    *.tar)      tar -xf  "$f" -C "$outdir" ;;
+    *.tar)     tar -xf "$f" -C "$outdir" ;;
     *.bz2)     bunzip2 -c "$f" > "$outdir/$(basename -- "${f%.bz2}").out" ;;
-    *.gz)      gunzip -c "$f"  > "$outdir/$(basename -- "${f%.gz}").out" ;;
+    *.gz)      gunzip -c "$f" > "$outdir/$(basename -- "${f%.gz}").out" ;;
     *.Z)       uncompress -c "$f" > "$outdir/$(basename -- "${f%.Z}").out" ;;
     *.zip)     unzip -q "$f" -d "$outdir" ;;
     *.rar)     unrar x -o+ "$f" "$outdir/" ;;
     *.7z)      7z x -y "$f" -o"$outdir" >/dev/null ;;
-    *) echo "'$f' cannot be extracted via exex()"; return 1 ;;
+    *)
+      echo "'$f' non è un formato supportato da exex" >&2
+      return 1
+      ;;
   esac
 }
+
+exex "$@"
