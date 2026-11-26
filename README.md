@@ -13,4 +13,4 @@ How install it
 ```
 wget -P /tmp https://raw.githubusercontent.com/vitforlinux-gimp/exex/refs/heads/main/exex && chmod a+x /tmp/exex && sudo mv /tmp/exex /usr/local/bin/
 
-``'
+```
