@@ -1,1 +1,9 @@
 # exex
+
+ITALIAN
+Il programma serve a estrarre i file compressi senza sapere come... con qualche attenzione in più per evitare la sovrascrittura di file.
+
+ENGLISH
+The program is used to extract compressed files without knowing how... with a little extra attention to avoid overwriting files.
+
+[Origina Idea](https://vitforlinux.wordpress.com/2026/07/07/estrarre-i-file-compressi-da-terminale-senza-sapere-il-comando-giusto-per-ogni-tipo-con-il-comando-ex-al-volo-e-senza-fatica/)
